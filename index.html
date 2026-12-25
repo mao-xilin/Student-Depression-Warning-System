@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>核心功能业务顺序截图 · 学生抑郁风险预警分析系统</title>
+<style>
+  :root { --ink:#243b53; --sub:#6b7f94; --line:#e6edf5; --brand:#3f74ad; --bg:#f4f8fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:26px 32px 20px; position:sticky; top:0; z-index:5; }
+  h1 { margin:0 0 6px; font-size:20px; letter-spacing:.3px; }
+  .sub { color:var(--sub); font-size:13px; line-height:1.8; }
+  .chips { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { font-size:12px; padding:3px 10px; border-radius:999px; background:#eaf2fb; color:var(--brand); }
+  main { max-width:1500px; margin:0 auto; padding:24px 28px 56px; }
+  .phase { margin:26px 0 12px; display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; }
+  .phase span.dot { width:8px; height:8px; border-radius:50%; background:var(--brand); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(430px,1fr)); gap:18px; }
+  figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden;
+           box-shadow:0 4px 16px rgba(60,100,150,.06); }
+  figure img { display:block; width:100%; height:auto; cursor:zoom-in; }
+  figcaption { padding:10px 14px 12px; font-size:13px; line-height:1.65; color:var(--ink); border-top:1px solid var(--line); }
+  figcaption b { color:var(--brand); margin-right:6px; }
+  figcaption small { display:block; color:var(--sub); font-size:12px; margin-top:2px; }
+  #lb { position:fixed; inset:0; background:rgba(15,25,40,.86); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; }
+  #lb img { max-width:96vw; max-height:94vh; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+<header>
+  <h1>学生抑郁风险预警分析系统 · 核心功能业务顺序截图</h1>
+  <div class="sub">按开题任务书“一条数据主线、两类用户、五个业务环节、一条伦理原则”真实执行逐步截取：学生 STU00012（李艳敏）测评 → 老师 李心理 实时收到预警 → 研判 → 干预 → 复评结案 → 闭环回到学生。共 33 张，点击图片可放大。</div>
+  <div class="chips">
+    <span class="chip">① 问卷测评 + 语音倾诉双通道</span>
+    <span class="chip">② 风险预警</span>
+    <span class="chip">③ 预警研判</span>
+    <span class="chip">④ 干预帮扶</span>
+    <span class="chip">⑤ 复评反馈</span>
+    <span class="chip">伦理：知情同意 / 脱敏 / 最小采集</span>
+  </div>
+</header>
+<main id="main"></main>
+<div id="lb"><img id="lbimg" alt="" /></div>
+<script>
+const GROUPS = [
+  { title: "一、学生端：伦理准入 → 心理自评（核心入口）", items: [
+    ["01_学生端-登录页.png", "学生端-登录页", "学号 STU00012 + 初始密码登录，统一入口区分学生/教职工角色"],
+    ["02_伦理准入-知情同意书.png", "伦理准入：知情同意书", "未签署不得测评/倾诉；不同意也可浏览首页与自助资源"],
+    ["03_学生端-首页.png", "学生端-首页", "关怀式入口：心理自评/每日心情/情绪报告/咨询预约/资源库/语音倾诉"],
+    ["04_心理自评-量表列表.png", "心理自评-量表列表", "2 份量表（大学生心理健康基础测评、PHQ-9），已完成标记防重复"],
+    ["05_心理自评-在线作答.png", "心理自评-在线作答", "按最近两周真实感受作答，进度 8/8；服务端按选项回查分值防篡改"],
+    ["06_心理自评-知情确认与提交.png", "心理自评-知情确认与提交", "勾选知情同意说明后提交，先落库签署记录再交卷"],
+    ["07_测评反馈-个性化建议.png", "测评反馈-个性化建议", "学生端不展示分数与等级，只给建议、资源与求助入口"],
+  ]},
+  { title: "二、风险预警：测评提交 → 老师端实时收到预警", items: [
+    ["17_预警通知-老师端实时收到新预警.png", "预警通知：老师端实时收到新预警", "提交后 30s 轮询内到达：铃铛角标 + 新预警弹窗（问卷测评 · 高风险：得分率 92%，模型概率 93.81%，融合判定高风险）"],
+    ["18_预警态势看板.png", "预警态势看板", "KPI（在册/已测评/高·中·低风险/待处置工单）、近 6 个月趋势、等级分布、线索类别、主要影响因子、当前模型"],
+    ["19_风险研判分析-双通道与因子贡献.png", "风险研判分析", "双通道来源、等级×来源、五类线索、因子贡献分解（升高/降低）、脱敏词频与判定口径"],
+    ["20_待研判脱敏清单-下钻处置.png", "待研判脱敏清单", "仅学院/年级/等级/来源/原因，无姓名学号；点「研判处置」下钻工单"],
+  ]},
+  { title: "三、管理端：干预帮扶 → 复评结案（闭环留痕）", items: [
+    ["21_工单详情-双通道与融合判定.png", "工单详情：双通道 + 融合判定", "模型侧 93.8%（睡眠档位/自杀念头/年龄因子）、语音侧 0 分、融合判定 HIGH、处置时间线"],
+    ["22_处置-标记已联系.png", "处置：标记已联系", "电话联系 + 联系时间 + 沟通摘要，状态转「已联系」并同步生成干预记录"],
+    ["23_处置-录入干预记录.png", "处置：录入干预记录", "干预方式（谈心谈话）+ 干预内容 + 下一步计划，状态转「处理中」"],
+    ["24_处置-复评结案.png", "处置：复评结案", "复评等级调整为中风险，弹窗提示「与模型等级不一致」将自动写 levelChange 留痕"],
+    ["25_处置时间线-闭环留痕.png", "处置时间线：闭环留痕", "工单创建 → 标记已联系 → 录入干预 → 复评结案，操作人统一显示「李心理（心理老师）」"],
+    ["26_学生档案-风险与测评详情.png", "学生档案：风险与测评详情", "从工单下钻：基础信息、当前等级/风险分、压力与睡眠等画像字段"],
+    ["27_学生档案管理-列表与检索.png", "学生档案管理：列表与检索", "按姓名/学号/学院/等级筛选；当前等级随测评更新、统计授权状态可见"],
+    ["28_咨询预约管理-待确认预约.png", "咨询预约管理：待确认", "学生提交的预约（李艳敏，线下面谈，2026-12-26 14:00）处于待确认"],
+    ["29_咨询预约管理-已确认并通知学生.png", "咨询预约管理：已确认", "一键确认后状态变「已确认」，同时给学生发送站内消息"],
+    ["30_系统管理-用户与角色.png", "系统管理：用户与角色", "用户/量表/资源/阈值/日志/数据删除申请 6 个页签，含角色权限动态管理"],
+    ["31_系统管理-阈值配置.png", "系统管理：阈值配置", "问卷/语音分级阈值、每日语音次数上限、工单 SLA、模型版本"],
+    ["32_系统管理-数据删除申请处置.png", "系统管理：数据删除申请", "学生提交的删除申请由心理老师/管理员在 48h 内处置（通过并清除 / 驳回）"],
+  ]},
+  { title: "四、学生端：日常自助与求助（语音 / 心情 / 预约 / 资源 / 隐私）", items: [
+    ["08_语音倾诉-录音入口.png", "语音倾诉：录音入口", "按住说话或上传录音，单次倾诉分析，音频仅用于本次分析"],
+    ["09_语音倾诉-转写分析与回应.png", "语音倾诉：转写分析与回应", "异步转写 + 五类风险线索打分 + 回应建议，历史记录可查"],
+    ["10_每日心情-记录此刻.png", "每日心情：记录此刻", "五档心情 + 可选文字（≤200 字），只属于本人"],
+    ["11_每日心情-保存后的今日建议.png", "每日心情：保存后的今日建议", "同一天重复保存为更新不重复打卡，返回个性化建议"],
+    ["12_情绪报告-心情趋势与关键词.png", "情绪报告：心情趋势与关键词", "只和自己比较：趋势、平均指数、关键词云、自助资源与求助入口"],
+    ["13_咨询预约-选择老师与时段.png", "咨询预约：选择老师与时段", "选咨询师（李心理/王辅导员）→ 选可约时段 → 选方式 → 填写想聊的话题"],
+    ["14_咨询预约-提交成功.png", "咨询预约：提交成功", "提交后进入「等待确认」，老师确认后学生收到站内消息"],
+    ["15_资源库-心理自助内容.png", "资源库：心理自助内容", "呼吸练习、情绪相处、睡眠卫生等图文/音频/练习资源"],
+    ["16_隐私设置-数据授权与删除申请.png", "隐私设置：数据授权与删除申请", "脱敏统计开关（关闭即从统计中移除）、知情同意查看、申请删除个人数据"],
+    ["33_消息中心-收到预约确认.png", "消息中心：收到预约确认", "业务闭环回到学生：老师确认预约后收到「预约已确认」站内消息"],
+  ]},
+];
+const main = document.getElementById("main");
+for (const g of GROUPS) {
+  const ph = document.createElement("div");
+  ph.className = "phase";
+  ph.innerHTML = '<span class="dot"></span>' + g.title;
+  main.appendChild(ph);
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  for (const [file, name, desc] of g.items) {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<img loading="lazy" src="${file}" alt="${name}"><figcaption><b>${file.slice(0, 2)}</b>${name}<small>${desc}</small></figcaption>`;
+    grid.appendChild(fig);
+  }
+  main.appendChild(grid);
+}
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+document.addEventListener("click", e => {
+  if (e.target.tagName === "IMG" && e.target.closest("#main")) { lbimg.src = e.target.src; lb.style.display = "flex"; }
+  else if (e.target.id === "lb" || e.target.id === "lbimg") { lb.style.display = "none"; lbimg.src = ""; }
+});
+</script>
+</body>
+</html>
